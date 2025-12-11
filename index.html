@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elon Musk x Nikhil Kamath | Interactive Summary</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- CSS Styles (Same as before) --- */
+    :root {
+      --bg-dark: #050b14;
+      --bg-panel: #0f1724;
+      --accent: #00e5ff;
+      --accent-dim: rgba(0, 229, 255, 0.1);
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+      --glass: rgba(15, 23, 36, 0.7);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 10% 20%, rgba(0, 229, 255, 0.05) 0%, transparent 40%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    
+    .header { padding: 40px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+    .header h1 { font-size: 2.5rem; margin: 0; font-weight: 800; }
+    .header .subtitle { color: var(--text-muted); font-size: 1.1rem; margin-top: 8px; }
+
+    .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+
+    /* Video Wrapper */
+    .video-wrapper {
+      position: sticky; top: 20px; background: #000;
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5); border: 1px solid var(--border);
+    }
+    
+    .aspect-ratio { position: relative; padding-bottom: 56.25%; height: 0; }
+    .aspect-ratio iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+    /* Chapter List */
+    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .panel h3 { margin-top: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    
+    .chapter-list { list-style: none; padding: 0; margin: 0; max-height: 60vh; overflow-y: auto; }
+    .chapter-list::-webkit-scrollbar { width: 6px; }
+    .chapter-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .chapter-btn {
+      display: flex; justify-content: space-between; width: 100%;
+      background: transparent; border: none; border-bottom: 1px solid var(--border);
+      color: var(--text-muted); padding: 14px 8px; cursor: pointer; text-align: left;
+      font-family: inherit; transition: all 0.2s;
+    }
+    .chapter-btn:hover { background: var(--accent-dim); color: var(--accent); padding-left: 14px; }
+    .chapter-btn .time { font-family: monospace; font-weight: 600; background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px; }
+
+    /* Takeaways */
+    .takeaways { grid-column: 1 / -1; margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .card h4 { color: var(--accent); margin: 0 0 10px 0; }
+    .card p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+
+    footer { text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 40px; }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .video-wrapper { position: relative; top: 0; }
+      .chapter-list { max-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header">
+      <h1>Elon Musk: A Different Conversation</h1>
+      <div class="subtitle">Highlights from People by WTF (Ep. 16) with Nikhil Kamath</div>
+    </header>
+
+    <main class="dashboard-grid">
+      
+      <div>
+        <div class="video-wrapper">
+          <div class="aspect-ratio">
+            <iframe 
+              id="main-video"
+              src="https://www.youtube.com/embed/Rni7Fz7208c?enablejsapi=1" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+        
+        <div style="margin-top: 24px;">
+          <h2 style="font-size: 1.5rem;">Episode Overview</h2>
+          <p style="color: var(--text-muted);">
+            Elon discusses the future of communication (video & real-time AI), collective consciousness, the meaning of life, how AI & robotics will change work (Universal High Income), Starlink architecture, and practical advice for builders.
+          </p>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h3>Jump to Topic</h3>
+        <ul class="chapter-list">
+          <li><button class="chapter-btn" onclick="jumpToTime(0)"><span>Settling In</span> <span class="time">00:00</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(128)"><span>X: Text vs Video</span> <span class="time">02:08</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(405)"><span>Collective Consciousness</span> <span class="time">06:45</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(594)"><span>The Meaning of Life</span> <span class="time">09:54</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(856)"><span>Individuals vs Collectives</span> <span class="time">14:16</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(1055)"><span>Investment Strategy</span> <span class="time">17:35</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(1415)"><span>Starlink Explained</span> <span class="time">23:35</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(1785)"><span>Universal High Income</span> <span class="time">29:45</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(3067)"><span>Simulation Theory</span> <span class="time">51:07</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(4492)"><span>Regulating AI</span> <span class="time">01:14:52</span></button></li>
+          <li><button class="chapter-btn" onclick="jumpToTime(6700)"><span>Advice for Builders</span> <span class="time">01:51:40</span></button></li>
+        </ul>
+      </aside>
+
+      <section class="takeaways">
+        <div class="card">
+          <h4>Future of Communication</h4>
+          <p>Musk predicts that most internet interaction will shift to real-time video augmented by AI, though high-value text will remain.</p>
+        </div>
+        <div class="card">
+          <h4>Work & Economics</h4>
+          <p>In < 20 years, work may become optional. AI and robotics will create an abundance of goods, shifting us to a "Universal High Income."</p>
+        </div>
+        <div class="card">
+          <h4>Starlink</h4>
+          <p>A mesh of thousands of LEO satellites using laser links. It is designed to complement ground fiber, not replace it in cities.</p>
+        </div>
+        <div class="card">
+          <h4>Simulation Theory</h4>
+          <p>Given the velocity of game realism (Pong to VR in 50 years), Musk argues there is a high probability base reality is a simulation.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Built with standard HTML5. Content property of "People by WTF".
+    </footer>
+  </div>
+
+  <script>
+    // Simple function to reload the iframe at the specific time
+    function jumpToTime(seconds) {
+      var iframe = document.getElementById("main-video");
+      // This forces the iframe to reload at the new start time
+      iframe.src = "https://www.youtube.com/embed/Rni7Fz7208c?start=" + seconds + "&autoplay=1";
+      
+      // Auto-scroll on mobile
+      if(window.innerWidth < 900) {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+    }
+  </script>
+</body>
+</html>
